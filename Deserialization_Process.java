@@ -1,24 +1,22 @@
 package com.SerializationProcess;
 
 import java.io.FileInputStream;
-import java.io.IOException;
 import java.io.ObjectInputStream;
 
 public class Deserialization_Process {
 
-	public static void main(String[] args) throws IOException, ClassNotFoundException {
+	public static void main(String[] args) throws Exception {
 
-		FileInputStream file = new FileInputStream("C:/java material/studData.txt");
+		final String FILE_PATH = "C:/java material/studentData.txt";
 
-		ObjectInputStream obj = new ObjectInputStream(file);
+		try (FileInputStream file = new FileInputStream(FILE_PATH);
+				ObjectInputStream obj = new ObjectInputStream(file)) {
 
-		Student s = (Student) obj.readObject();
+			Student s = (Student) obj.readObject();
 
-		System.out.println(s.studId + " " + s.name + " " + s.city + " " + s.fees + " " + s.age + " " + s.course + " "
-				+ s.college + " " + s.mobile + " " + s.gender + " " + s.percentage + " " + s.email + " " + s.address
-				+ " " + s.rollNo + " " + s.isPassed + " " + s.marks);
-
-		obj.close();
-		file.close();
+			System.out.println(s.studId + " " + s.name + " " + s.city + " " + s.fees + " " + s.age + " " + s.course
+					+ " " + s.college + " " + s.mobile + " " + s.gender + " " + s.percentage + " " + s.email + " "
+					+ s.address + " " + s.rollNo + " " + s.isPassed + " " + s.marks);
+		}
 	}
 }
